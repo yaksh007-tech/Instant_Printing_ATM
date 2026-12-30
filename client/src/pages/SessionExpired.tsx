@@ -66,7 +66,7 @@ export function SessionExpired() {
       </h1>
 
       <p className="mt-2 text-sm text-muted max-w-xs mx-auto leading-relaxed">
-        Your document print job is complete. For your security and privacy, this mobile session has been closed and all temporary upload files have been wiped.
+        Your document print job is complete and this mobile session has been closed. See our Privacy Policy for how uploaded documents are handled.
       </p>
 
       <div className="mt-6 p-4 rounded-control bg-slate-50 border border-slate-200 text-left space-y-2.5">
@@ -74,7 +74,7 @@ export function SessionExpired() {
           <CheckCircle2 size={16} className="text-emerald-500" /> Document Printed &amp; Spooled
         </div>
         <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
-          <CheckCircle2 size={16} className="text-emerald-500" /> Uploaded File Securely Erased
+          <CheckCircle2 size={16} className="text-emerald-500" /> Mobile Session Closed
         </div>
         <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
           <Lock size={16} className="text-slate-400" /> Single-User Session Expired

@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /upload/
+Disallow: /options/
+Disallow: /payment/
+Disallow: /printing/
+Disallow: /complete/
+Disallow: /expired
+
+Sitemap: https://instant-print-1.onrender.com/sitemap.xml
