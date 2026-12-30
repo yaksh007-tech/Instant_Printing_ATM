@@ -15,6 +15,39 @@ import { startCloudPrinterBridge } from "./services/cloudPrinterBridge";
 const app = express();
 const PORT = process.env.PORT ?? 4000;
 
+app.disable("x-powered-by");
+
+// Security headers on every response (API, static client, errors).
+// CSP origins: Google Fonts (client/index.html), pdf.js worker (cdnjs),
+// Google/Office document-viewer iframes and same-origin preview iframes
+// (DocumentPreview), data: QR images. React inline styles need
+// style-src 'unsafe-inline'; scripts stay external-only.
+app.use((_req, res, next) => {
+  res.setHeader(
+    "Content-Security-Policy",
+    [
+      "default-src 'self'",
+      "script-src 'self' https://cdnjs.cloudflare.com",
+      "worker-src 'self' blob: https://cdnjs.cloudflare.com",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "font-src 'self' https://fonts.gstatic.com data:",
+      "img-src 'self' data: blob:",
+      "connect-src 'self'",
+      "frame-src 'self' https://docs.google.com https://view.officeapps.live.com",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+      "frame-ancestors 'self'",
+    ].join("; ")
+  );
+  res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "SAMEORIGIN");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  next();
+});
+
 app.use(cors());
 app.use(express.json());
 
